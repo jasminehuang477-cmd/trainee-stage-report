@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>策划管培生项目组阶段性回访总结 — 战略研究部</title>
+<style>
+:root {
+  --primary:  #1a2744;
+  --accent:   #2563b0;
+  --bg:       #f3f5f8;
+  --card:     #ffffff;
+  --text:     #2d3436;
+  --muted:    #6b7280;
+  --border:   #e2e8f0;
+  --ok:       #059669;
+  --ok-bg:    #ecfdf5;
+  --ok-bdr:   #a7f3d0;
+  --warn:     #d97706;
+  --warn-bg:  #fffbeb;
+  --warn-bdr: #fcd34d;
+  --danger:   #dc2626;
+  --danger-bg:#fff5f5;
+  --danger-bdr:#fca5a5;
+  --info:     #2563b0;
+  --info-bg:  #eff6ff;
+  --info-bdr: #bfdbfe;
+  --purple:   #7c3aed;
+  --purple-bg:#f5f3ff;
+  --purple-bdr:#ddd6fe;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 15px;
+}
+.page { max-width: 1120px; margin: 0 auto; padding: 48px 32px 96px; }
+
+/* Header */
+.page-header {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 40px 44px 30px;
+  margin-bottom: 24px;
+  border-bottom: 4px solid var(--accent);
+  box-shadow: 0 1px 6px rgba(0,0,0,.05);
+}
+.page-header .doc-type {
+  display: inline-block;
+  font-size: .72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: var(--info-bg);
+  border: 1px solid var(--info-bdr);
+  padding: 3px 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.page-header h1 {
+  font-size: 1.75em;
+  color: var(--primary);
+  line-height: 1.4;
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+.page-header .sub {
+  font-size: .93em;
+  color: var(--muted);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: .8em;
+  color: var(--muted);
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border);
+}
+.meta span::before { content: attr(data-label) ": "; font-weight: 600; color: var(--primary); }
+
+/* Section */
+.section {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 36px 40px;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 8px rgba(0,0,0,.05);
+  border-left: 5px solid var(--accent);
+}
+.section.ok     { border-left-color: var(--ok); }
+.section.warn   { border-left-color: var(--warn); }
+.section.purple { border-left-color: var(--purple); }
+
+/* Typography */
+h2 {
+  font-size: 1.28em;
+  color: var(--primary);
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+h3 { font-size: 1.04em; color: var(--accent); margin: 24px 0 10px; font-weight: 700; }
+p  { margin-bottom: 12px; }
+ul, ol { margin: 8px 0 14px 22px; }
+li { margin-bottom: 6px; line-height: 1.7; }
+strong { color: var(--primary); }
+
+/* Callout */
+.callout {
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+  font-size: .92em;
+  line-height: 1.7;
+}
+.callout-info    { background: var(--info-bg);   border-left: 4px solid var(--info); }
+.callout-ok      { background: var(--ok-bg);     border-left: 4px solid var(--ok); }
+.callout-warn    { background: var(--warn-bg);   border-left: 4px solid var(--warn); }
+.callout-purple  { background: var(--purple-bg); border-left: 4px solid var(--purple); }
+.callout-title   { font-weight: 700; margin-bottom: 6px; color: var(--primary); font-size: .95em; }
+
+/* Table */
+.table-wrap { overflow-x: auto; margin: 16px 0 20px; border-radius: 8px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: .87em; }
+thead { background: #f0f4f8; }
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--primary);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.65; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+tbody tr:hover { background: #eef1f6; }
+
+/* Status */
+.status {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: .76em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-ok     { background: #d1fae5; color: #065f46; }
+.status-warn   { background: #fef3c7; color: #92400e; }
+.status-info   { background: #dbeafe; color: #1e40af; }
+
+/* Action List */
+.action-list {
+  background: var(--ok-bg);
+  border: 2px solid var(--ok-bdr);
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+.action-list-title {
+  font-weight: 700;
+  font-size: 1.02em;
+  color: var(--ok);
+  margin-bottom: 16px;
+}
+.action-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ok-bdr);
+}
+.action-item:last-child { border: none; }
+.step-num {
+  min-width: 26px;
+  height: 26px;
+  background: var(--ok);
+  color: #fff;
+  border-radius: 50%;
+  font-size: .78em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Key Point */
+.key-point {
+  background: linear-gradient(transparent 60%, #bfdbfe 60%);
+  padding: 0 2px;
+  font-weight: 600;
+}
+.key-point--ok {
+  background: linear-gradient(transparent 60%, #a7f3d0 60%);
+  padding: 0 2px;
+  font-weight: 600;
+}
+.key-point--warn {
+  background: linear-gradient(transparent 60%, #fde68a 60%);
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* Risk Card */
+.risk-card {
+  background: var(--warn-bg);
+  border-radius: 9px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--warn);
+  margin-bottom: 14px;
+}
+.risk-name { font-weight: 700; color: #92400e; margin-bottom: 6px; font-size: .93em; }
+.risk-text { font-size: .88em; line-height: 1.65; color: var(--text); }
+
+/* Grid */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0; }
+@media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+/* Mini Card */
+.mini-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 18px 20px;
+  border-top: 3px solid var(--accent);
+}
+.mini-card.ok { border-top-color: var(--ok); }
+.mini-card.warn { border-top-color: var(--warn); }
+.mini-card.purple { border-top-color: var(--purple); }
+.mini-card-label {
+  font-size: .73em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.mini-card-text { font-size: .9em; line-height: 1.6; color: var(--primary); font-weight: 500; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  font-size: .78em;
+  color: var(--muted);
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  line-height: 1.8;
+}
+
+@media print {
+  body { background: #fff; font-size: 13px; }
+  .page { padding: 24px; }
+  .section { box-shadow: none; border: 1px solid var(--border); }
+  .key-point, .key-point--ok, .key-point--warn { text-decoration: underline; background: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ Header ═══ -->
+<header class="page-header">
+  <div class="doc-type">阶段性回访报告</div>
+  <h1>策划管培生项目组阶段性回访总结</h1>
+  <p class="sub">战略研究部对已输送各项目组策划管培生的阶段性系统回访。本次回访结合本人钉钉访谈与深圳 HRBP / 项目组第三方评价，涵盖适应情况、任务进展、培训迁移效果、项目组承接质量及后续机制建议。</p>
+  <div class="meta">
+    <span data-label="呈报对象">公司管理层 / 人力资源部</span>
+    <span data-label="报告部门">战略研究部</span>
+    <span data-label="回访时间">2026-06-02</span>
+    <span data-label="覆盖人数">6 人</span>
+    <span data-label="信息视角">本人访谈 + HRBP / 项目组评价</span>
+  </div>
+</header>
+
+<!-- ═══ 一、核心结论 ═══ -->
+<div class="section ok">
+  <h2>一、核心结论</h2>
+  <div class="callout callout-ok">
+    <div class="callout-title">整体判断</div>
+    <strong>6 位已调入项目组的策划管培生整体适应情况正向，多数已从适应期进入实际产出期。</strong>本次回访结合本人钉钉访谈与深圳 HRBP / 项目组侧评价，正向判断已获多方交叉验证。
+  </div>
+  <div class="grid-3">
+    <div class="mini-card ok">
+      <div class="mini-card-label">培训迁移</div>
+      <div class="mini-card-text">多位成员明确反馈前期培训内容在项目中有实际帮助，尤其在游戏拆解、写案结构化和系统理解上。</div>
+    </div>
+    <div class="mini-card ok">
+      <div class="mini-card-label">任务升级</div>
+      <div class="mini-card-text">部分成员已独立负责 GVG 玩法方案、公会联赛系统规则、三消与花园循环融合等中高复杂度任务。</div>
+    </div>
+    <div class="mini-card ok">
+      <div class="mini-card-label">AI 扩散</div>
+      <div class="mini-card-text">管培生在项目组中开始关注并使用 AI 工具，出现向周围同事扩散的早期信号。</div>
+    </div>
+  </div>
+  <p>后续跟踪重点应从"是否适应"升级为"<span class="key-point">任务复杂度、独立程度、带教质量、培训迁移、AI 使用和风险信号</span>"的系统化观察。</p>
+</div>
+
+<!-- ═══ 二、回访范围 ═══ -->
+<div class="section">
+  <h2>二、回访范围与信息来源</h2>
+
+  <h3>信息来源</h3>
+  <div class="grid-2">
+    <div class="mini-card">
+      <div class="mini-card-label">战略研究部本人访谈</div>
+      <div class="mini-card-text">通过钉钉对管培生进行一对一回访，了解适应情况、当前任务、主观压力与成长感受。覆盖全部 6 人。</div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-label">深圳 HRBP / 项目组评价</div>
+      <div class="mini-card-text">含工作完成情况概述、完成质量评分、直属上级/同事评价、HRBP 访谈结果。覆盖吴爽、周长昶、蒋昀桓、吴锦东。</div>
+    </div>
+  </div>
+
+  <h3>人员概况</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>成员</th><th>所在工作室 / 项目</th><th>当前状态</th><th>适应</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>蒋昀桓</strong></td>
+          <td>深圳 · 深潜工作室 / 大碰撞</td>
+          <td>独立负责 GVG 玩法方案，优化中，下周推进开发</td>
+          <td><span class="status status-ok">良好</span></td>
+        </tr>
+        <tr>
+          <td><strong>周长昶</strong></td>
+          <td>深圳 · 深潜工作室 / 大碰撞</td>
+          <td>负责公会联赛/GVG 系统规则初稿，先前 UI 需求已落地</td>
+          <td><span class="status status-ok">良好</span></td>
+        </tr>
+        <tr>
+          <td><strong>吴锦东</strong></td>
+          <td>深圳 · 钢男工作室 / 英勇之地</td>
+          <td>系统策划，写案、开会推进、验收跟进；一对一导师带教</td>
+          <td><span class="status status-ok">良好</span></td>
+        </tr>
+        <tr>
+          <td><strong>周睿</strong></td>
+          <td>厦门 · 溪山工作室</td>
+          <td>在前辈指导下学习写案和提需求</td>
+          <td><span class="status status-ok">良好</span></td>
+        </tr>
+        <tr>
+          <td><strong>叶信岑</strong></td>
+          <td>厦门 · 维京工作室</td>
+          <td>学习 Unity 预制体，参与游戏分析和会议，有明确带教人</td>
+          <td><span class="status status-ok">良好</span></td>
+        </tr>
+        <tr>
+          <td><strong>吴爽</strong></td>
+          <td>深圳 · 梭哈工作室 / B 组</td>
+          <td>英雄技能、三消融入花园循环、订单系统探索；AI 使用突出</td>
+          <td><span class="status status-warn">压力大 / 状态稳</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ 三、阶段性观察 ═══ -->
+<div class="section">
+  <h2>三、阶段性观察</h2>
+
+  <h3>1. 培训内容已在项目中产生迁移</h3>
+  <p>蒋昀桓反馈"<span class="key-point--ok">在广州学的都用上了</span>"；叶信岑反馈"在广州学的东西确实能在实际应用中更快理解东西"，拆解分析更顺手。前期培训对项目理解、拆解分析和方案结构化有明确正向影响。</p>
+
+  <h3>2. 任务已从辅助型向模块型过渡</h3>
+  <p>回访中出现的真实项目任务包括：</p>
+  <ul>
+    <li>GVG 玩法方案设计（蒋昀桓）</li>
+    <li>公会联赛 / GVG 系统规则（周长昶）</li>
+    <li>中控商城折扣、主题周累购、外显祈愿等系统需求（吴锦东）</li>
+    <li>Unity 预制体 + 游戏分析（叶信岑）</li>
+    <li>三消与花园玩法循环融合、订单系统（吴爽）</li>
+  </ul>
+  <p>部分成员已进入对系统理解和玩法抽象能力要求较高的任务阶段。</p>
+
+  <h3>3. 项目组承接质量整体正向，带教结构多元</h3>
+  <p>当前可见承接方式包括：明确导师一对一带教（叶信岑、吴锦东）、主策/前辈审核（蒋昀桓、周长昶）、高压真实任务锻炼 + 老板支持（吴爽）。未出现明显排斥或沟通受阻信号。</p>
+
+  <h3>4. AI 工作流关注开始向项目组扩散</h3>
+  <p>吴爽主动关注战略研究部 AI 工作流探索，所在项目组已在使用 Codex。HRBP 评价中也提到其"<span class="key-point">善于使用 AI、愿意分享 AI 使用经验</span>"。管培生正在成为 AI 能力向项目组扩散的早期节点。</p>
+</div>
+
+<!-- ═══ 四、第三方视角 ═══ -->
+<div class="section">
+  <h2>四、HRBP / 项目组第三方评价摘要</h2>
+  <p style="font-size:.88em;color:var(--muted);margin-bottom:16px;">基于深圳 HRBP 信息同步表。不同项目组评价周期和方式不完全一致，不建议直接横向排名。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>成员</th><th>评分区间</th><th>项目组核心评价</th><th>HRBP 观察</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>吴爽</strong></td>
+          <td>86–90</td>
+          <td>积极主动、学习劲头足、善于使用 AI 并分享经验、工程化思维不错；游戏经验和产品判断力仍需积累</td>
+          <td>对公司认可度高，沟通积极主动，状态稳定，与同事融洽</td>
+        </tr>
+        <tr>
+          <td><strong>周长昶</strong></td>
+          <td>86–89</td>
+          <td>对交互有敏感性、配置上手快、策划案思路清晰、有先思考再给方案的习惯；产出规范完整</td>
+          <td>工作认真投入，积极参与策划会议，状态较好</td>
+        </tr>
+        <tr>
+          <td><strong>蒋昀桓</strong></td>
+          <td>88</td>
+          <td>积极主动、思维活跃、GVG 有研究兴趣、理解需求快、实操细致严谨、执行力强</td>
+          <td>态度积极，能自信表达观点，与同事进一步熟悉</td>
+        </tr>
+        <tr>
+          <td><strong>吴锦东</strong></td>
+          <td>导师带教制</td>
+          <td>态度端正、学习灵性好、逻辑思维强、可独立完成需求输出到验收；辩证思维和 UE 交互需锻炼</td>
+          <td>积极性突出，适应融入良好，沟通交流顺畅</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-info">
+    <div class="callout-title">多视角交叉验证结论</div>
+    HRBP / 项目组评价与本人访谈反馈方向一致。正向判断已不完全依赖成员自述，后续将把"本人访谈 + 项目组评价 + HRBP 访谈"的三角验证机制固定下来。
+  </div>
+</div>
+
+<!-- ═══ 五、个体状态 ═══ -->
+<div class="section">
+  <h2>五、个体阶段状态</h2>
+  <p style="font-size:.88em;color:var(--muted);margin-bottom:16px;">仅基于本次回访，不做长期能力定性。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>成员</th><th>任务复杂度</th><th>成长信号</th><th>后续关注点</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>蒋昀桓</strong></td>
+          <td><span class="status status-warn">中高</span></td>
+          <td>独立负责 GVG 方案并接受主策审核；培训内容已迁移；执行力强</td>
+          <td>方案推进到开发后的落地跟进能力</td>
+        </tr>
+        <tr>
+          <td><strong>周长昶</strong></td>
+          <td><span class="status status-warn">中高</span></td>
+          <td>从 UI 需求过渡到系统规则；先做思维导图再写初稿，结构化意识好</td>
+          <td>系统规则宏观架构和耦合理解</td>
+        </tr>
+        <tr>
+          <td><strong>吴锦东</strong></td>
+          <td><span class="status status-info">中</span></td>
+          <td>一对一导师带教，已进入写案-推进-验收链路；逻辑思维较强</td>
+          <td>从执行需求向主动质疑和优化需求跃迁</td>
+        </tr>
+        <tr>
+          <td><strong>周睿</strong></td>
+          <td><span class="status status-info">初中</span></td>
+          <td>已适应，有前辈指导，学习状态积极</td>
+          <td>是否从学习写案进入独立承担小模块</td>
+        </tr>
+        <tr>
+          <td><strong>叶信岑</strong></td>
+          <td><span class="status status-info">中</span></td>
+          <td>有明确导师，感知前期训练在项目中有效</td>
+          <td>Unity/工具能力与策划分析能力如何结合</td>
+        </tr>
+        <tr>
+          <td><strong>吴爽</strong></td>
+          <td><span class="status status-warn">高</span></td>
+          <td>单策划承担玩法循环探索，AI 使用突出，被项目组认可</td>
+          <td>压力承载、AI 转化为实际效率、玩法迁移难点</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ 六、人才管线 ═══ -->
+<div class="section purple">
+  <h2>六、战略研究部人才输出管线</h2>
+  <p>战略研究部正在形成三条人才输出管线，服务不同组织需求：</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>管线</th><th>输出画像</th><th>组织获得的价值</th><th>当前验证信号</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>培训组 → 项目组</strong></td>
+          <td>能写案、能拆解、能参与讨论、能在带教下推进模块的策划新人</td>
+          <td>策划人力补充，承担系统规则、UI 需求、配置等模块</td>
+          <td>本次 6 位管培生整体适应良好并进入真实任务</td>
+        </tr>
+        <tr>
+          <td><strong>创新组 → 项目组</strong></td>
+          <td>能用 AI 做轻原型、工作流验证和项目组 AI 赋能的复合型人才</td>
+          <td>帮助项目组推动 AI 工作流落地，缩短验证链路</td>
+          <td>王雨默被超导 A 组选中并确认调动</td>
+        </tr>
+        <tr>
+          <td><strong>培训组 / 创新组 → 研究组</strong></td>
+          <td>具备深度拆解、品类研究、机制抽象和结构化输出能力的研究型人才</td>
+          <td>为管理层和项目组提供赛道判断、竞品分析和决策支持</td>
+          <td>研究组持续承担战略研究与咨询职能</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-purple">
+    <div class="callout-title">三条管线的协同价值</div>
+    培训组解决基础策划能力与项目适配；创新组解决 AI 工作流与新型复合能力加速；研究组解决深度认知与决策支持。三者共同构成战略研究部作为<span class="key-point">人才孵化、方法论沉淀与前瞻验证平台</span>的完整定位。
+  </div>
+</div>
+
+<!-- ═══ 七、风险 ═══ -->
+<div class="section warn">
+  <h2>七、风险与待验证</h2>
+  <div class="grid-2">
+    <div class="risk-card">
+      <div class="risk-name">第三方视角覆盖不完整</div>
+      <p class="risk-text">HRBP 评价目前覆盖 4 人（深圳），厦门方向（周睿、叶信岑）尚无第三方评价补充。后续需建立统一台账确保全员覆盖。</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-name">个体任务复杂度差异大</div>
+      <p class="risk-text">有人已负责 GVG/公会联赛，有人仍处于写案学习阶段。后续评价应按任务阶段分层，关注个体相对自身阶段的能力跃迁。</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-name">高压场景需关注支持充分性</div>
+      <p class="risk-text">吴爽为 B 组唯一策划，任务挑战高。高压可加速成长也可能带来支持不足风险，需持续关注任务边界和指导频率。</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-name">培训迁移需结构化验证</div>
+      <p class="risk-text">已有成员反馈培训有用，但具体哪类培训最有效、哪些缺口暴露还不够清楚。需在后续回访中加入固定问题，形成迭代依据。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 八、机制建设 ═══ -->
+<div class="section ok">
+  <h2>八、后续机制建设计划</h2>
+  <p>战略研究部计划建立以下长效机制，持续跟踪管培生成长并反哺组织能力建设：</p>
+
+  <div class="action-list">
+    <div class="action-list-title">已规划推进事项</div>
+    <div class="action-item">
+      <div class="step-num">1</div>
+      <div><strong>月度轻量回访</strong> — 每月对已输送管培生进行一次多视角回访，记录当前模块、任务阶段、独立程度、带教情况、培训迁移、AI 使用和风险信号。</div>
+    </div>
+    <div class="action-item">
+      <div class="step-num">2</div>
+      <div><strong>季度阶段总结</strong> — 每季度形成面向管理层和 HR 的总结报告，同步整体状况、项目组承接质量、典型案例和需协调事项。</div>
+    </div>
+    <div class="action-item">
+      <div class="step-num">3</div>
+      <div><strong>三角验证闭环</strong> — 将"本人访谈 + 项目组带教反馈 + HRBP 访谈"固定为标准回访结构，确保判断不依赖单一视角。</div>
+    </div>
+    <div class="action-item">
+      <div class="step-num">4</div>
+      <div><strong>培训课程反哺</strong> — 每次回访后提取"培训反哺信号"，反向迭代培训组课程设计，确保培训内容跟随项目组真实需求演进。</div>
+    </div>
+    <div class="action-item">
+      <div class="step-num">5</div>
+      <div><strong>AI 扩散持续观察</strong> — 在回访中记录管培生在项目组的 AI 使用场景、深度和扩散效果，评估 AI 能力通过人才输送向项目组渗透的实际情况。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 九、培训反哺 ═══ -->
+<div class="section">
+  <h2>九、本次回访对培训课程的启发</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>回访信号</th><th>对培训课程的启发</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>多人较早接触 GVG / 公会联赛等组织玩法</td>
+          <td>强化系统耦合思维、组织目标与奖励结构训练</td>
+        </tr>
+        <tr>
+          <td>从 UI 需求过渡到系统规则时复杂度跃升明显</td>
+          <td>增加"配置型需求 → 系统型需求"思维转换专题</td>
+        </tr>
+        <tr>
+          <td>叶信岑在项目组学习 Unity 预制体</td>
+          <td>培训期引入基础引擎/工具链协作认知</td>
+        </tr>
+        <tr>
+          <td>吴爽负责三消融入花园循环、订单系统</td>
+          <td>增加品类迁移与核心循环改造案例训练</td>
+        </tr>
+        <tr>
+          <td>多人反馈拆解训练有帮助</td>
+          <td>保留并强化游戏拆解、机制抽象、方案结构化表达</td>
+        </tr>
+        <tr>
+          <td>吴爽 AI 使用被项目组认可并带动同事</td>
+          <td>增加 AI 工具在策划写案、拆解和沟通中的应用实训</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ Footer ═══ -->
+<div class="footer">
+  <p>战略研究部 | 策划管培生项目组阶段性回访总结</p>
+  <p>报告日期：2026-06-02 | 信息来源：本人钉钉访谈 + 深圳 HRBP / 项目组评价</p>
+</div>
+
+</div>
+</body>
+</html>
